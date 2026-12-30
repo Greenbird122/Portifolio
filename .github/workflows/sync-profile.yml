@@ -1,0 +1,65 @@
+name: Sync GitHub profile
+
+# Refreshes assets/data/profile.js from GitHub: pinned repos first, then the
+# top-starred public repos (see tools/sync-profile.mjs). Runs hourly off the
+# top of the hour and can be started by hand from the Actions tab.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-profile
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Refresh profile snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/sync-profile.mjs
+
+      - name: Commit and push if the snapshot changed
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain -- assets/data/profile.js)" ]; then
+            echo "Snapshot already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/profile.js
+          git commit -m "chore: sync GitHub profile snapshot"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GitHub pauses scheduled workflows after 60 days without repository
+      # activity. When nothing has changed for 50+ days, push an empty commit so
+      # the hourly schedule keeps running.
+      - name: Keep the schedule alive when idle
+        if: steps.commit.outputs.changed == 'false'
+        run: |
+          age_days=$(( ( $(date +%s) - $(git log -1 --format=%ct) ) / 86400 ))
+          echo "Days since last commit: $age_days"
+          if [ "$age_days" -ge 50 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "chore: keep scheduled profile sync active"
+            git push
+          fi

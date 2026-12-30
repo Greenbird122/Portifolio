@@ -5,6 +5,7 @@
   "main": "index.html",
   "scripts": {
     "serve": "python -m http.server 4173 --bind 127.0.0.1",
+    "sync": "node tools/sync-profile.mjs",
     "test": "node tools/test-local.mjs"
   },
   "keywords": [],

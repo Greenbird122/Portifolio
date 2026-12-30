@@ -210,7 +210,7 @@ await step('hero scrub: frame counter, track, zoom, copy stages, statement words
 
   const expected = [
     { lines: ['CREATIVE', 'DEVELOPER'], eyebrow: '// TURNING IDEAS INTO REALITY', copy: 'Read, plan, code , execute Debug, execute, try again' },
-    { lines: ['PYTHON', 'DEVELOPER'], eyebrow: '// BUILD SCALABLE APPLICATIONS', copy: '13 public repositories and 10 stars, from first commit to production.' },
+    { lines: ['PYTHON', 'DEVELOPER'], eyebrow: '// BUILD SCALABLE APPLICATIONS', copy: '14 public repositories and 10 stars, from first commit to production.' },
     { lines: ['PYTHON', 'ENGINEER'], eyebrow: '// SHIPPING IN PUBLIC', copy: 'Currently at ATIH. Based in Kenya. Open to new roles and collaborations.' },
   ];
   const positions = [0, 300, 600, 900, 1300, 1800, 2377, 2379, 2448, 2600];
@@ -369,7 +369,7 @@ await step('hero stage handoff: blur/fade out, text swap at 260ms, blur/fade bac
   assert.ok(firstIn, 'swap class removed after the 260ms handoff');
   assert.equal(firstIn.sSwap, false);
   assert.equal(firstIn.eyebrow, '// BUILD SCALABLE APPLICATIONS');
-  assert.match(firstIn.sideText, /^13 public repositories and 10 stars/);
+  assert.match(firstIn.sideText, /^14 public repositories and 10 stars/);
   const handoff = firstIn.t - firstSwap.t;
   assert.ok(handoff >= 220 && handoff <= 460, `handoff delay ${handoff.toFixed(1)}ms (260ms timer + frame)`);
   assert.ok(firstIn.opacity < 0.6, `new headline transitions back in from low opacity: ${firstIn.opacity}`);
@@ -504,10 +504,10 @@ await step('stats: counters idle until visible, then ease out over 1.4s to exact
   const s2 = (await readStats()).map(num);
   await page.waitForTimeout(1150);
   const s3 = await readStats();
-  const finals = [13, 10, 5, 1698];
+  const finals = [14, 10, 5, 1701];
   s1.forEach((v, i) => assert.ok(v > 0 && v < finals[i], `first sample stat ${i}: ${v}`));
   s2.forEach((v, i) => assert.ok(v > s1[i] && v < finals[i], `second sample stat ${i}: ${s1[i]} -> ${v}`));
-  assert.deepEqual(s3, ['13', '10', '5', '1,698']);
+  assert.deepEqual(s3, ['14', '10', '5', '1,701']);
   assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#about .stat span')].map((s) => s.textContent)), ['Public repositories', 'GitHub stars', 'Followers', 'Contributions this year']);
   assert.deepEqual(errors, []);
   await ctx.close();
@@ -527,8 +527,8 @@ await step('expertise cards: copy, responsive columns, pointer-following glass s
   assert.deepEqual(cards.map((c) => c.h3), ['Python', 'HTML', 'JavaScript', 'CSS']);
   assert.deepEqual(cards.map((c) => c.p), [
     '1 featured project, including Titan Scanner.',
-    '1 featured project, including Demo 1.',
-    '3 featured projects, including Maziwa Hub Task 1.',
+    '2 featured projects, including Austine Tech Innovation Hub.',
+    '2 featured projects, including Maziwa Hub Task 1.',
     'Day-to-day in my open-source work.',
   ]);
   assert.ok(cards.every((c) => c.radius === '24px' && c.border === 'rgba(255, 255, 255, 0.09)'));
@@ -635,9 +635,9 @@ await step('projects: data, gradient-initial art, snap rail, arrows, drag and ho
     ['Titan Scanner', 'Python', 'Ti', '★ 3', ['Python'], '#3572A5'],
     ['Maziwa Hub Task 1', 'JavaScript', 'Ma', '★ 2', ['JavaScript'], '#f1e05a'],
     ['Task1', 'JavaScript', 'Ta', '★ 1', ['JavaScript'], '#f1e05a'],
+    ['Austine Tech Innovation Hub', 'HTML', 'Au', '★ 1', ['HTML'], '#e34c26'],
     ['Demo 1', 'HTML', 'De', '★ 1', ['HTML', '1 forks'], '#e34c26'],
     ['Potential Meme', null, 'Po', '★ 1', [], 'var(--accent)'],
-    ['Bunyala Agriclimate', 'JavaScript', 'Bu', '★ 1', ['JavaScript'], '#f1e05a'],
   ];
   info.cards.forEach((c, i) => {
     const [title, chip, initial, star, tags, lang] = expected[i];
@@ -659,7 +659,7 @@ await step('projects: data, gradient-initial art, snap rail, arrows, drag and ho
   });
   assert.deepEqual(info.cards.map((c) => c.href), [
     'https://github.com/Greenbird122/Titan-Scanner', 'https://github.com/Greenbird122/Maziwa-Hub-Task-1', 'https://github.com/Greenbird122/Task1',
-    'https://github.com/Greenbird122/Demo-1', 'https://github.com/Greenbird122/potential-meme', 'https://github.com/Greenbird122/Bunyala-Agriclimate',
+    'https://github.com/Greenbird122/Austine-Tech-Innovation-Hub', 'https://github.com/Greenbird122/Demo-1', 'https://github.com/Greenbird122/potential-meme',
   ]);
   assert.deepEqual(info.cards.map((c) => c.p), [
     'A DAST that has grown to be an autonomous red team tester.',
@@ -667,7 +667,7 @@ await step('projects: data, gradient-initial art, snap rail, arrows, drag and ho
     'Task one of the BIT 3120 practical CAT',
     'Open source on GitHub.', 'Open source on GitHub.', 'Open source on GitHub.',
   ]);
-  assert.deepEqual(info.cards.map((c) => c.code[1]), ['Titan-Scanner', 'Maziwa-Hub-Task-1', 'Task1', 'Demo-1', 'potential-meme', 'Bunyala-Agriclimate']);
+  assert.deepEqual(info.cards.map((c) => c.code[1]), ['Titan-Scanner', 'Maziwa-Hub-Task-1', 'Task1', 'Austine-Tech-Innovation-Hub', 'Demo-1', 'potential-meme']);
 
   // Hover lift on the first card.
   const first = page.locator('[data-rail] .project').first();
@@ -995,7 +995,7 @@ await step('prefers-reduced-motion: no boot, no animation/transitions, instant s
 
   await scrollInstant(page, 2600);
   await page.waitForTimeout(160);
-  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#about .stat b')].map((b) => b.textContent)), ['13', '10', '5', '1,698']);
+  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#about .stat b')].map((b) => b.textContent)), ['14', '10', '5', '1,701']);
   await page.waitForFunction(() => !document.querySelector('[data-boot]'), null, { timeout: 4000 });
   assert.equal(await page.evaluate(() => document.querySelector('[data-boot]')), null);
   assert.ok(requests.every((u) => u.startsWith(BASE)));
@@ -1294,7 +1294,7 @@ await step('responsive breakpoints: 960 mobile rules vs 961 desktop rules, no ov
   await sweep.waitForFunction(() => !document.querySelector('[data-boot]'), null, { timeout: 15000 });
   await sweep.evaluate(() => document.fonts.ready);
   await sweep.waitForTimeout(150);
-  for (const [w, h] of [[366, 700], [375, 667], [390, 844], [430, 932], [768, 1024], [960, 800], [961, 800], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) {
+  for (const [w, h] of [[320, 658], [340, 700], [360, 740], [366, 700], [375, 667], [390, 844], [430, 932], [768, 1024], [960, 800], [961, 800], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) {
     await sweep.setViewportSize({ width: w, height: h });
     await sweep.waitForTimeout(260);
     const r = await sweep.evaluate(() => {
@@ -1311,9 +1311,9 @@ await step('responsive breakpoints: 960 mobile rules vs 961 desktop rules, no ov
     assert.ok(r.docH > 5000, `page has full scroll length at ${w}: ${r.docH}`);
   }
 
-  // Below 366px (narrower than any current phone) the template's project controls set a 366px
-  // min-content width; body overflow-x is hidden, so the page still cannot be panned sideways.
-  for (const [w, h] of [[280, 653], [320, 568], [360, 780]]) {
+  // Galaxy-class narrow screens (S9+ 320px, S8/S24 360px): the project heading wraps and
+  // nothing overflows, so the page fits the phone at its real width instead of panning.
+  for (const [w, h] of [[280, 653], [320, 658], [360, 740]]) {
     await sweep.setViewportSize({ width: w, height: h });
     await sweep.waitForTimeout(260);
     const r = await sweep.evaluate(() => {
@@ -1326,7 +1326,7 @@ await step('responsive breakpoints: 960 mobile rules vs 961 desktop rules, no ov
     });
     assert.equal(r.bodyOverflowX, 'hidden');
     assert.equal(r.x, 0, `no sideways panning at ${w}`);
-    assert.ok(r.docW <= Math.max(r.innerW, 366), `content min-width at ${w}: ${r.docW}`);
+    assert.equal(r.docW, r.innerW, `document overflow at ${w}x${h}`);
     assert.equal(r.giantFits, true, `giant fits at ${w}`);
     assert.ok(r.giantFs > 15 && r.giantFs <= 280);
     assert.ok(r.docH > 5000);
