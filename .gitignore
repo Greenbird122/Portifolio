@@ -1,0 +1,5 @@
+node_modules/
+reference/
+tools/capture-local.mjs
+tools/capture-original.mjs
+tools/compare-visual.mjs

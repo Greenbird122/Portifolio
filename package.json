@@ -1,0 +1,19 @@
+{
+  "name": "creative-dev-portfolio",
+  "version": "1.0.0",
+  "description": "Self-contained clone of the GitSkins Creative Developer portfolio for Greenbird122 (Ijakaa Paul).",
+  "main": "index.html",
+  "scripts": {
+    "serve": "python -m http.server 4173 --bind 127.0.0.1",
+    "test": "node tools/test-local.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0"
+  }
+}
