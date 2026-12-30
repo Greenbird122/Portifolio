@@ -16,14 +16,14 @@ window.gitskinsProfile = {
   "twitterUsername": null,
   "followers": 5,
   "following": 20,
-  "totalContributions": 1701,
+  "totalContributions": 1706,
   "totalStars": 10,
   "totalRepos": 14,
   "languages": [
     {
       "name": "Python",
       "color": "#3572A5",
-      "percentage": 74
+      "percentage": 73
     },
     {
       "name": "HTML",
@@ -41,9 +41,9 @@ window.gitskinsProfile = {
       "percentage": 3
     },
     {
-      "name": "PowerShell",
-      "color": "#012456",
-      "percentage": 0
+      "name": "Jupyter Notebook",
+      "color": "#DA5B0B",
+      "percentage": 1
     }
   ],
   "pinnedRepos": [],
@@ -100,6 +100,6 @@ window.gitskinsProfile = {
   "streak": {
     "current": 5,
     "longest": 11,
-    "totalDays": 115
+    "totalDays": 119
   }
 };
