@@ -25,8 +25,18 @@
   if (reduced()) finishBoot();
   else {
     const pct = $('[data-pct]'); const bar = $('[data-bar]'); const t0 = performance.now(); const DUR = 2300;
+    // 100% only once the page behind the loader is actually ready (DOM built,
+    // stylesheet + fonts + images in). The ramp already outlasts them on slow
+    // networks; if an asset ever lags, hold at 99% with an 8 s safety cap.
+    const ready = () => document.readyState === 'complete'
+      && document.fonts?.status !== 'loading'
+      && [...document.images].every((img) => img.complete);
     const tick = (t) => {
-      const k = Math.min(1, (t - t0) / DUR);
+      const k = Math.max(0, Math.min(1, (t - t0) / DUR));
+      if (k >= 1 && t - t0 < DUR + 8000 && !ready()) {
+        pct.textContent = '99%'; bar.style.width = '99%';
+        requestAnimationFrame(tick); return;
+      }
       const v = Math.round(100 * (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2));
       pct.textContent = `${v}%`; bar.style.width = `${v}%`;
       if (k < 1) requestAnimationFrame(tick); else setTimeout(finishBoot, 280);
