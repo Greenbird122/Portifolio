@@ -65,20 +65,20 @@ window.gitskinsProfile = {
       "url": "https://github.com/Greenbird122/Maziwa-Hub-Task-1"
     },
     {
-      "name": "Task1",
-      "description": "Task one of the BIT 3120 practical CAT",
-      "stars": 1,
-      "forks": 0,
-      "language": "JavaScript",
-      "url": "https://github.com/Greenbird122/Task1"
-    },
-    {
       "name": "Austine-Tech-Innovation-Hub",
       "description": null,
       "stars": 1,
       "forks": 0,
       "language": "HTML",
       "url": "https://github.com/Greenbird122/Austine-Tech-Innovation-Hub"
+    },
+    {
+      "name": "Task1",
+      "description": "Task one of the BIT 3120 practical CAT",
+      "stars": 1,
+      "forks": 0,
+      "language": "JavaScript",
+      "url": "https://github.com/Greenbird122/Task1"
     },
     {
       "name": "Demo-1",
