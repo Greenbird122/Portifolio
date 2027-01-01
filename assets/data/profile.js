@@ -98,7 +98,7 @@ window.gitskinsProfile = {
     }
   ],
   "streak": {
-    "current": 5,
+    "current": 0,
     "longest": 11,
     "totalDays": 119
   }
